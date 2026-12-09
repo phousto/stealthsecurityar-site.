@@ -41,7 +41,7 @@ def nav():
                 f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>'
                 f'<ul class="dd-m">{items}</ul></li>')
     return f"""<header class="site-h">
-<div class="topbar"><div class="wrap"><a href="tel:{SITE['phone_tel']}">{icon('phone')}{SITE['phone_display']}</a><a href="mailto:{SITE['email']}">{icon('mail')}{SITE['email']}</a><a href="{SITE['app_url']}/kb">Help Center</a><a class="tb-login" href="{SITE['app_url']}/">{icon('user')}Login</a></div></div>
+<div class="topbar"><div class="wrap"><a href="tel:{SITE['phone_tel']}">{icon('phone')}{SITE['phone_display']}</a><a href="mailto:{SITE['email']}">{icon('mail')}{SITE['email']}</a><a href="{SITE['app_url']}/kb">Help Center</a><a href="/support">Remote Support</a><a class="tb-login" href="{SITE['app_url']}/">{icon('user')}Login</a></div></div>
 <div class="wrap navrow">
 <a class="brand" href="/" aria-label="Stealth Security home"><img class="mark" src="/assets/mark-light.png" alt="" width="34" height="42"><span class="word"><span class="w1">Stealth</span><span class="w2">Security</span></span></a>
 <button class="menu-t" aria-expanded="false" aria-controls="mainnav">Menu</button>
@@ -64,7 +64,7 @@ def footer():
 <p><a href="tel:{SITE['phone_tel']}">{SITE['phone_display']}</a><br><a href="mailto:{SITE['email']}">{SITE['email']}</a><br>{SITE['city']}, Arkansas</p>
 <p><a href="{SITE['facebook']}" rel="noopener">Facebook</a></p></div>
 <div><h2>Services</h2><ul>{svc}</ul></div>
-<div><h2>Company</h2><ul><li><a href="{SITE['app_url']}/">Employee login</a></li><li><a href="{SITE['app_url']}/p/">Customer IT Help</a></li><li><a href="{SITE['app_url']}/kb">Help Center</a></li><li><a href="/about">About</a></li><li><a href="/managed-it-pricing">IT Pricing</a></li><li><a href="/managed-wifi-pricing">Wi-Fi Pricing</a></li><li><a href="/industries">Industries</a></li><li><a href="/contact">Contact</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="{SITE['app_url']}/">Employee login</a></li><li><a href="{SITE['app_url']}/p/">Customer IT Help</a></li><li><a href="{SITE['app_url']}/kb">Help Center</a></li><li><a href="/support">Remote Support</a></li><li><a href="/about">About</a></li><li><a href="/managed-it-pricing">IT Pricing</a></li><li><a href="/managed-wifi-pricing">Wi-Fi Pricing</a></li><li><a href="/industries">Industries</a></li><li><a href="/contact">Contact</a></li></ul></div>
 <div><h2>Service Areas</h2><ul>{towns}</ul></div>
 </div><div class="wrap legal">© {date.today().year} {E(SITE['legal'])}. All rights reserved.</div></footer>"""
 
@@ -229,6 +229,25 @@ def build():
 <section class="sec alt"><div class="wrap narrow"><p class="eyebrow">Licensing</p><h2 class="h2">State licensed</h2>
 <p>Arkansas requires companies that sell, install and service alarm systems to be licensed by the Arkansas State Police under A.C.A. § 17-40-101 et seq. Stealth Security holds that license:</p>
 <dl class="lic-dl"><dt>Licensed name</dt><dd>Stealth Security-Arkansas</dd><dt>License type</dt><dd>{SITE['license_class']}</dd><dt>License number</dt><dd>{SITE['license_no']}</dd><dt>Issued by</dt><dd>{SITE['license_by']}</dd></dl></div></section>""" + cta_band(), [ld, BUSINESS_LD])
+
+    # Remote support (download page we send customers to)
+    c, ld = crumbs([("Home", "/"), ("Remote Support", None)])
+    RD = SITE['app_url'] + "/download/StealthSecurity-RemoteSupport-rustdesk.exe"
+    TV = "https://download.teamviewer.com/download/TeamViewerQS.exe"
+    def opt(title, text, href, btn, primary=False):
+        cls = "btn" if primary else "btn btn-ghost-dark"
+        return (f'<div class="card"><h2 class="h3">{E(title)}</h2><p>{E(text)}</p>'
+                f'<p><a class="{cls}" href="{E(href)}">{E(btn)}</a></p></div>')
+    page("/support", "Remote Support | Stealth Security",
+         "Download the Stealth Security remote support tool so our technician can connect to your computer.",
+         hero("Remote support", "Get help on your computer", "Download the tool your Stealth Security technician asked for, open it, and read them the ID and password it shows. Nothing is installed, and the session ends when you close the window.", c, buttons=False)
+         + f"""<section class="sec"><div class="wrap"><div class="cards">
+{opt("Stealth Security Remote Support", "Our main remote support tool (RustDesk) for Windows. Use this one unless your technician tells you otherwise.", RD, "Download for Windows", True)}
+{opt("TeamViewer QuickSupport", "If your technician asks for TeamViewer, download QuickSupport and read them the ID and password.", TV, "Download TeamViewer QuickSupport")}
+{opt("Splashtop SOS", "If your technician gives you a Splashtop session, open SOS and read them the 9-digit code.", "https://sos.splashtop.com", "Open Splashtop SOS")}
+</div>
+<p class="note">Only run these when you are on the phone with Stealth Security or have asked us for help. We will never call you out of the blue asking to connect to your computer. Questions? Call <a href="tel:{SITE['phone_tel']}">{SITE['phone_display']}</a>.</p>
+</div></section>""", [ld])
 
     # Contact
     c, ld = crumbs([("Home", "/"), ("Contact", None)])
