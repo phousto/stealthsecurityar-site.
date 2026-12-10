@@ -235,7 +235,8 @@ def build():
 
     # Remote support (download page we send customers to)
     c, ld = crumbs([("Home", "/"), ("Remote Support", None)])
-    RD = SITE['app_url'] + "/download/StealthSecurity-RemoteSupport-rustdesk.exe"
+    # RustDesk reads its server settings from the file name, so link the pre-set name (v0.18.25 download folder)
+    RD = SITE['app_url'] + "/download/rustdesk-host=104.151.219.93,key=2cnvJ3Uh5d103b2u15dwiGiQAwggT1Jusi1yWKSL4bM=,.exe"
     TV = "https://download.teamviewer.com/download/TeamViewerQS.exe"
     def opt(title, text, href, btn, primary=False):
         cls = "btn" if primary else "btn btn-ghost-dark"
