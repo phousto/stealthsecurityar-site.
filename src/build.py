@@ -31,17 +31,20 @@ def nav():
     svc = "".join(f'<li><a href="/services/{s["slug"]}">{E(s["short"])}</a></li>' for s in SERVICES)
     ind = "".join(f'<li><a href="/industries/{i["slug"]}">{E(i["name"])}</a></li>' for i in INDUSTRIES)
     towns = "".join(f'<li><a href="/service-areas/{t["slug"]}">{E(t["name"])}</a></li>' for t in TOWNS)
-    login = (f'<li><a href="{SITE["app_url"]}/">Employee login</a></li>'
-             f'<li><a href="{SITE["app_url"]}/p/">Customer IT Help</a></li>'
+    login = (f'<li><a href="/customers">Customer Center</a></li>'
+             f'<li><a href="/support">Get remote help now</a></li>'
+             f'<li><a href="{SITE["app_url"]}/p/">Request service / customer login</a></li>'
+             f'<li><a href="{SITE["app_url"]}/p/join">Create a customer account</a></li>'
              f'<li><a href="{SITE["app_url"]}/p/approve">Approve IT requests</a></li>'
-             f'<li><a href="{SITE["app_url"]}/kb">Help Center</a></li>')
+             f'<li><a href="{SITE["app_url"]}/kb">Help Center</a></li>'
+             f'<li><a href="{SITE["app_url"]}/">Employee login</a></li>')
     def dd(label, href, items):
         return (f'<li class="dd"><a href="{href}">{label}</a>'
                 f'<button class="dd-t" aria-expanded="false" aria-label="Show {label} menu">'
                 f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>'
                 f'<ul class="dd-m">{items}</ul></li>')
     return f"""<header class="site-h">
-<div class="topbar"><div class="wrap"><a href="tel:{SITE['phone_tel']}">{icon('phone')}{SITE['phone_display']}</a><a href="mailto:{SITE['email']}">{icon('mail')}{SITE['email']}</a><a href="{SITE['app_url']}/kb">Help Center</a><a href="/support">Remote Support</a><a class="tb-login" href="{SITE['app_url']}/">{icon('user')}Login</a></div></div>
+<div class="topbar"><div class="wrap"><a href="tel:{SITE['phone_tel']}">{icon('phone')}{SITE['phone_display']}</a><a href="mailto:{SITE['email']}">{icon('mail')}{SITE['email']}</a><a href="{SITE['app_url']}/kb">Help Center</a><a href="/customers">Customer Center</a><a href="/support">Remote Support</a><a class="tb-login" href="{SITE['app_url']}/">{icon('user')}Login</a></div></div>
 <div class="wrap navrow">
 <a class="brand" href="/" aria-label="Stealth Security home"><img class="mark" src="/assets/mark-light.png" alt="" width="34" height="42"><span class="word"><span class="w1">Stealth</span><span class="w2">Security</span></span></a>
 <button class="menu-t" aria-expanded="false" aria-controls="mainnav">Menu</button>
@@ -52,7 +55,7 @@ def nav():
 {dd('Industries','/industries',ind)}
 {dd('Service Areas','/service-areas',towns)}
 <li><a href="/about">About</a></li>
-{dd('Login', SITE['app_url'] + '/', login)}
+{dd('Customers', '/customers', login)}
 <li><a class="btn btn-sm" href="/contact">Get a Quote</a></li>
 </ul></nav></div></header>"""
 
@@ -64,7 +67,7 @@ def footer():
 <p><a href="tel:{SITE['phone_tel']}">{SITE['phone_display']}</a><br><a href="mailto:{SITE['email']}">{SITE['email']}</a><br>{SITE['city']}, Arkansas</p>
 <p><a href="{SITE['facebook']}" rel="noopener">Facebook</a></p></div>
 <div><h2>Services</h2><ul>{svc}</ul></div>
-<div><h2>Company</h2><ul><li><a href="{SITE['app_url']}/">Employee login</a></li><li><a href="{SITE['app_url']}/p/">Customer IT Help</a></li><li><a href="{SITE['app_url']}/kb">Help Center</a></li><li><a href="/support">Remote Support</a></li><li><a href="/about">About</a></li><li><a href="/managed-it-pricing">IT Pricing</a></li><li><a href="/managed-wifi-pricing">Wi-Fi Pricing</a></li><li><a href="/industries">Industries</a></li><li><a href="/contact">Contact</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="{SITE['app_url']}/">Employee login</a></li><li><a href="/customers">Customer Center</a></li><li><a href="{SITE['app_url']}/p/">Request service</a></li><li><a href="{SITE['app_url']}/p/join">Create an account</a></li><li><a href="{SITE['app_url']}/kb">Help Center</a></li><li><a href="/support">Remote Support</a></li><li><a href="/about">About</a></li><li><a href="/managed-it-pricing">IT Pricing</a></li><li><a href="/managed-wifi-pricing">Wi-Fi Pricing</a></li><li><a href="/industries">Industries</a></li><li><a href="/contact">Contact</a></li></ul></div>
 <div><h2>Service Areas</h2><ul>{towns}</ul></div>
 </div><div class="wrap legal">© {date.today().year} {E(SITE['legal'])}. All rights reserved.</div></footer>"""
 
@@ -240,7 +243,11 @@ def build():
                 f'<p><a class="{cls}" href="{E(href)}">{E(btn)}</a></p></div>')
     page("/support", "Remote Support | Stealth Security",
          "Download the Stealth Security remote support tool so our technician can connect to your computer.",
-         hero("Remote support", "Get help on your computer", "Download the tool your Stealth Security technician asked for, open it, and read them the ID and password it shows. Nothing is installed, and the session ends when you close the window.", c, buttons=False)
+         hero("Remote support", "Get help on your computer", "Download the tool your Stealth Security technician asked for, open it, and read them the ID and password it shows. Nothing is installed, and the session ends when you close the window.", c, buttons=False) + f"""<section class="sec"><div class="wrap"><ol class="steps">
+<li><strong>Call us</strong> at <a href="tel:{SITE['phone_tel']}">{SITE['phone_display']}</a>, or <a href="{SITE['app_url']}/p/">request service online</a>, so a technician is ready for you.</li>
+<li><strong>Download and open</strong> the tool below that your technician names. On a Mac, use TeamViewer QuickSupport or Splashtop SOS.</li>
+<li><strong>Read the technician the ID and password</strong> it shows. You can watch everything, and close the window any time to end the session.</li>
+</ol></div></section>"""
          + f"""<section class="sec"><div class="wrap"><div class="cards">
 {opt("Stealth Security Remote Support", "Our main remote support tool (RustDesk) for Windows. Use this one unless your technician tells you otherwise.", RD, "Download for Windows", True)}
 {opt("TeamViewer QuickSupport", "If your technician asks for TeamViewer, download QuickSupport and read them the ID and password.", TV, "Download TeamViewer QuickSupport")}
@@ -248,6 +255,26 @@ def build():
 </div>
 <p class="note">Only run these when you are on the phone with Stealth Security or have asked us for help. We will never call you out of the blue asking to connect to your computer. Questions? Call <a href="tel:{SITE['phone_tel']}">{SITE['phone_display']}</a>.</p>
 </div></section>""", [ld])
+
+    # Customer Center
+    c, ld = crumbs([("Home", "/"), ("Customer Center", None)])
+    def tile(ic, title, text, href, btn, primary=False):
+        cls = "btn" if primary else "btn btn-ghost-dark"
+        return (f'<div class="card">{icon(ic, "ico-lg")}<h2 class="h3">{E(title)}</h2><p>{E(text)}</p>'
+                f'<p><a class="{cls}" href="{E(href)}">{E(btn)}</a></p></div>')
+    A = SITE['app_url']
+    page("/customers", "Customer Center | Stealth Security",
+         "Everything Stealth Security customers need in one place: remote help, service requests, your customer account and the Help Center.",
+         hero("Customer Center", "How can we help today?", "Get remote help, request service, check on a request or find an answer. Already a customer? Start here.", c, buttons=False)
+         + f"""<section class="sec"><div class="wrap"><div class="cards">
+{tile("phone", "Need help right now?", "Call us and we can connect to your computer in minutes with our remote support tool.", "/support", "Get remote help", True)}
+{tile("user", "Request service", "Open a service request for a camera, alarm, access control, network or computer problem and track it until it's done.", A + "/p/", "Request service")}
+{tile("shield", "Create a customer account", "New to Stealth Security, or want your team set up? Create your account so your people can request help and approve work.", A + "/p/join", "Create an account")}
+{tile("mail", "Help Center", "How-to guides and answers to common questions about your system.", A + "/kb", "Open the Help Center")}
+</div>
+<div class="note"><p><strong>Alarm going off or a fire alarm trouble?</strong> Call <a href="tel:{SITE['phone_tel']}">{SITE['phone_display']}</a>. If you have an emergency, call 911 first.</p>
+<p>Managers: approve IT requests from your team at <a href="{A}/p/approve">{A.replace('https://','')}/p/approve</a>.</p></div>
+</div></section>""" + cta_band("Not a customer yet?", "Tell us about your building and we'll put together a free quote."), [ld])
 
     # Contact
     c, ld = crumbs([("Home", "/"), ("Contact", None)])
