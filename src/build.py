@@ -106,12 +106,17 @@ BUSINESS_LD = {
     "description": "Security systems, commercial fire alarm, CCTV surveillance, access control and managed IT services in Arkansas.",
 }
 
+# Google Analytics 4 (property "stealthsecurityar.com" in the Stealth Security GA account). Set GA_ID="" at build time to turn it off.
+GA_ID = os.environ.get("GA_ID", "G-M2HPTNFL78")
+GA_TAG = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
+          f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>\n") if GA_ID else ""
+
 def page(path, title, desc, body, ld=None):
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, separators=(",", ":"))}</script>' for x in (ld or []))
     canon = SITE["url"] + (path if path != "/" else "/")
     doc = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
+{GA_TAG}<title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:site_name" content="Stealth Security">
 <meta name="theme-color" content="#16181c"><link rel="icon" href="/assets/favicon-48.png" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><meta property="og:image" content="{SITE['url']}/assets/logo-dark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
