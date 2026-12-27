@@ -3,7 +3,7 @@ import json, os, shutil, html
 from datetime import date
 import hashlib, pathlib
 CSS_V = hashlib.md5(pathlib.Path(__file__).with_name('assets').joinpath('site.css').read_bytes()).hexdigest()[:8]
-from content import SITE, SERVICES, PRICING, PRICING_NOTES, ADDONS, ADDON_NOTES, INDUSTRIES, TOWNS, WIFI
+from content import SITE, SERVICES, PRICING, PRICING_NOTES, ADDONS, ADDON_NOTES, INDUSTRIES, TOWNS, WIFI, PRIVACY, PRIVACY_UPDATED
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public")
@@ -69,7 +69,7 @@ def footer():
 <div><h2>Services</h2><ul>{svc}</ul></div>
 <div><h2>Company</h2><ul><li><a href="{SITE['app_url']}/">Employee login</a></li><li><a href="/customers">Customer Center</a></li><li><a href="{SITE['app_url']}/p/">Request service</a></li><li><a href="{SITE['app_url']}/p/join">Create an account</a></li><li><a href="{SITE['app_url']}/kb">Help Center</a></li><li><a href="/support">Remote Support</a></li><li><a href="/about">About</a></li><li><a href="/managed-it-pricing">IT Pricing</a></li><li><a href="/managed-wifi-pricing">Wi-Fi Pricing</a></li><li><a href="/industries">Industries</a></li><li><a href="/contact">Contact</a></li></ul></div>
 <div><h2>Service Areas</h2><ul>{towns}</ul></div>
-</div><div class="wrap legal">© {date.today().year} {E(SITE['legal'])}. All rights reserved.</div></footer>"""
+</div><div class="wrap legal">© {date.today().year} {E(SITE['legal'])}. All rights reserved. <a href="/privacy">Privacy policy</a></div></footer>"""
 
 def cta_band(text="Ready to protect your property?", sub=None):
     sub = sub or f"Call {SITE['phone_display']} or request a free quote."
@@ -281,6 +281,14 @@ def build():
 <div class="note"><p><strong>Alarm going off or a fire alarm trouble?</strong> Call <a href="tel:{SITE['phone_tel']}">{SITE['phone_display']}</a>. If you have an emergency, call 911 first.</p>
 <p>Managers: approve IT requests from your team at <a href="{A}/p/approve">{A.replace('https://','')}/p/approve</a>.</p></div>
 </div></section>""" + cta_band("Not a customer yet?", "Tell us about your building and we'll put together a free quote."), [ld])
+
+    # Privacy policy (also the policy linked from our Google and Meta reporting apps)
+    c, ld = crumbs([("Home", "/"), ("Privacy Policy", None)])
+    prose = "".join(f"<h2 class=\"h3\" id=\"{i}\">{E(h)}</h2>" + "".join(f"<p>{t}</p>" for t in ps) for i, h, ps in PRIVACY)
+    page("/privacy", "Privacy Policy | Stealth Security Arkansas",
+         "What information Stealth Security collects on its website and reporting tools, how it is used, and how to ask us to delete it.",
+         hero("Privacy", "Privacy policy", f"What we collect, why, and how to reach us about it. Last updated {PRIVACY_UPDATED}.", c, buttons=False)
+         + f'<section class="sec"><div class="wrap narrow prose">{prose}</div></section>', [ld])
 
     # Contact
     c, ld = crumbs([("Home", "/"), ("Contact", None)])

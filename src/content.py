@@ -374,3 +374,30 @@ WIFI = dict(
          "We own it: no equipment to buy, a 24-month agreement, and we replace failed equipment at no charge.",
          "Every home is different: we confirm coverage with a free walk-through before anything is installed."],
 )
+
+# Privacy policy: (anchor, heading, [paragraphs as HTML]). Google and Meta link to /privacy and /privacy#delete, so keep both working.
+PRIVACY_UPDATED = "December 27, 2026"
+_MAIL = f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>'
+_TEL = f'<a href="tel:{SITE["phone_tel"]}">{SITE["phone_display"]}</a>'
+PRIVACY = [
+  ("who", "Who we are", [
+    f'This policy covers stealthsecurityar.com and the reporting tools run by {SITE["legal"]}, of {SITE["city"]}, Arkansas ("we"). Questions go to {_MAIL} or {_TEL}.']),
+  ("collect", "What you send us", [
+    "When you use our quote form or chat box, we receive what you type: your name, email, phone number, town, the service you are interested in and your message. We also receive the page you sent it from and, if you came from an ad, the ad's campaign name.",
+    "We use it to answer you, prepare quotes, and provide service."]),
+  ("analytics", "Website statistics", [
+    'We use Google Analytics to count visits and see which pages are useful. It uses cookies and collects details such as your device type, approximate location and the pages you view. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>, or <a href="https://tools.google.com/dlpage/gaoptout">opt out of Google Analytics</a>.']),
+  ("reporting", "Our Google, YouTube, Facebook and Instagram reporting", [
+    "We run a private reporting tool that reads statistics for accounts our business manages. It is not offered to the public, and only our own accounts are connected to it.",
+    "With the account owner's permission, it reads Google Analytics reports, YouTube channel statistics, and Facebook and Instagram page, account and ad statistics. Examples are visits, views, reach, clicks and ad spend. It only reads these numbers. It cannot post, change ads or change account settings.",
+    "The statistics are stored on our own server and used only for our own business reporting. We do not sell them, give them to other companies for their own use, or use them to advertise to individuals.",
+    'Our use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements. The tool uses YouTube API Services, which are covered by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.',
+    'Access can be removed at any time in <a href="https://myaccount.google.com/connections">Google account connections</a> or in Facebook under Settings, Business integrations.']),
+  ("share", "Who we share information with", [
+    "We do not sell your personal information. Service providers that run our website, email and business software handle it for us, and we share it when the law requires it."]),
+  ("delete", "See, correct or delete your information", [
+    f'Email {_MAIL} with the subject "Privacy request", or call {_TEL}, and tell us what you want to see, correct or delete. We may ask you to confirm who you are. We may need to keep some records, such as invoices and alarm system records, where the law or our license requires it.',
+    "The same request works for information received through Facebook, Instagram or Google."]),
+  ("changes", "Changes", [
+    "If this policy changes, we will post the new version here and update the date at the top."]),
+]
