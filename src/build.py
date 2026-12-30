@@ -354,6 +354,14 @@ def build():
     os.rmdir(os.path.join(OUT, "404-page")); PAGES.remove("/404-page")
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE['url']}/sitemap.xml\n")
+    # Customer quotes: src/q/<random id>/q.bin is an encrypted page, opened by src/q/open.html with the key from the
+    # customer's own link. Not added to PAGES, so quotes stay out of the menu and the sitemap. This repo is public:
+    # never commit an unlocked quote, a key or a customer's name.
+    qdir = os.path.join(ROOT, "src", "q")
+    for qid in sorted(os.listdir(qdir)) if os.path.isdir(qdir) else []:
+        if os.path.isdir(os.path.join(qdir, qid)):
+            shutil.copytree(os.path.join(qdir, qid), os.path.join(OUT, "q", qid))
+            shutil.copy(os.path.join(qdir, "open.html"), os.path.join(OUT, "q", qid, "index.html"))
     today = date.today().isoformat()
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
